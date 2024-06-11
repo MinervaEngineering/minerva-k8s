@@ -1,0 +1,30 @@
+---
+# Source: airflow/templates/logs-persistent-volume-claim.yaml
+######################################
+## Airflow LOGs PersistentVolumeClaim
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: airflow-local-logs-folder
+  labels:
+    type: local
+spec:
+  storageClassName: manual
+  capacity:
+    storage: 2Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: "/home/apollo/airflow-data/logs"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: airflow-local-logs-folder
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi    

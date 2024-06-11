@@ -1,0 +1,8 @@
+apiVersion: v1
+name: minerva-airflow-postgres
+version: 1.0.0
+description: A Helm chart for Postgres in Athena
+type: application
+maintainers:
+  - name: Minerva Engineering Solutions, LLC
+    email: blakeejohnson39@gmail.com

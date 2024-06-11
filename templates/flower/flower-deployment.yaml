@@ -1,0 +1,28 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flower-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flower 
+  template:
+    metadata:
+      labels:
+        app: flower
+    spec:
+      containers:
+      - name: flower
+        image: 192.168.200.11:31774/flower:0.9.7
+        ports:
+        - containerPort: 5555
+        env:
+        - name: BROKER_URL
+          value: amqp://guest:guest@rabbitmq-service:5672//
+        - name: BROKER_API
+          value: http://guest:guest@rabbitmq-service:15672/api//
+      imagePullSecrets:
+      - name: regcred

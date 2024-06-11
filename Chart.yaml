@@ -1,0 +1,3 @@
+apiVersion: v2
+name: minerva-app
+description: A Helm chart for all Minerva Applications
