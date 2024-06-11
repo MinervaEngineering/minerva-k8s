@@ -1,0 +1,30 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pgadmin-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pgadmin
+  template:
+    metadata:
+      labels:
+        app: pgadmin
+    spec:
+      containers:
+      - name: pgadmin
+        image: 192.168.200.11:31774/pgadmin4:latest
+        ports:
+        - containerPort: 80
+        env:
+          - name: PGADMIN_DEFAULT_EMAIL
+            value: user@e-mail.com
+          - name: PGADMIN_DEFAULT_PASSWORD
+            value: password
+          - name: PGADMIN_PORT
+            value: "80"
+      imagePullSecrets:
+      - name: regcred

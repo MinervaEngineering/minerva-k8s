@@ -1,0 +1,39 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: julia-worker-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: julia-worker
+  template:
+    metadata:
+      labels:
+        app: julia-worker
+    spec:
+      containers:
+      - name: juliaworker
+        image: 192.168.200.11:31774/juliaworker:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: DEBUG
+          value: "false"
+        - name: APOLLO_HOST
+          value: http://apollo-backend-service:80/
+        - name: APOLLO_APP_NAME
+          value: apollo
+        - name: APOLLO_VERSION
+          value: v1
+        - name: APOLLO_POSTGRES
+          value: postgresdb
+        - name: RABBIT_HOST
+          value: rabbitmq-service
+        - name: RABBIT_VIRTUAL_HOST
+          value: "/"
+            # command: ["sleep", "10000"]
+        command: ["julia", "--project=.", "scripts/start_rabbit_worker.jl"]
+      imagePullSecrets:
+      - name: regcred

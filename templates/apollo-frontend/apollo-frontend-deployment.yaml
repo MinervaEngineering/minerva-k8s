@@ -1,0 +1,31 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-frontend-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-frontend
+  template:
+    metadata:
+      labels:
+        app: apollo-frontend
+    spec:
+      containers:
+      - name: apollo-frontend
+        image: 192.168.200.11:31774/apollofrontend:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+        env:
+        - name: REACT_APP_DOMAIN_DEV
+          value: apollo-backend-service
+        - name: REACT_APP_NAME
+          value: apollo-frontend
+        - name: REACT_APP_ENV
+          value: development
+      imagePullSecrets:
+      - name: regcred

@@ -1,0 +1,863 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:15
+        env:
+          - name: POSTGRES_USER
+            value: postgres
+          - name: POSTGRES_PASSWORD
+            value: password
+          - name: POSTGRES_DB
+            value: apollo
+        ports:
+        - containerPort: 5432
+        volumeMounts:
+          - name: postgres-storage
+            mountPath: /var/lib/postgresql/data/pgdata
+      volumes:
+        - name: postgres-storage
+          hostPath:
+            path: /home/apollo/apollodata/postgresql
+            type: Directory
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pgadmin-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pgadmin
+  template:
+    metadata:
+      labels:
+        app: pgadmin
+    spec:
+      containers:
+      - name: pgadmin
+        image: dpage/pgadmin4:latest
+        ports:
+        - containerPort: 80
+        env:
+          - name: PGADMIN_DEFAULT_EMAIL
+            value: user@e-mail.com
+          - name: PGADMIN_DEFAULT_PASSWORD
+            value: password
+          - name: PGADMIN_PORT
+            value: "80"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongodb
+  template:
+    metadata:
+      labels:
+        app: mongodb
+    spec:
+      containers:
+      - name: mongodb
+        image: mongo:4.4.18
+        ports:
+        - containerPort: 27017
+        volumeMounts:
+          - name: mongo-storage
+            mountPath: /data/db
+      volumes:
+        - name: mongo-storage
+          hostPath:
+            path: /home/apollo/apollodata/mongo
+            type: Directory
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo-express-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongo-express
+  template:
+    metadata:
+      labels:
+        app: mongo-express
+    spec:
+      containers:
+      - name: mongo-express
+        image: mongo-express:latest
+        ports:
+        - containerPort: 8081
+        env:
+          - name: ME_CONFIG_MONGODB_SERVER
+            value: mongodb-service
+          - name: ME_CONFIG_MONGODB_PORT
+            value: "27017"
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: redis-cluster
+spec:
+  serviceName: redis
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+      - name: redis
+        image: redis:latest
+        ports:
+        - containerPort: 6379
+        command: ["/bin/sh", "-c", "redis-server --requirepass password", "config set stop-writes-on-bgsave-error no"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis-insight-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redisinsight
+  template:
+    metadata:
+      labels:
+        app: redisinsight
+    spec:
+      containers:
+      - name: redisinsight
+        image: redislabs/redisinsight:latest
+        imagePullPolicy: IfNotPresent
+        volumeMounts:
+        - name: db
+          mountPath: /db
+        ports:
+        - containerPort: 8001
+          protocol: TCP
+      volumes:
+      - name: db
+        emptyDir: {}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rabbitmq-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rabbitmq
+  template:
+    metadata:
+      labels:
+        app: rabbitmq
+    spec:
+      containers:
+      - name: rabbitmq
+        image: rabbitmq:3-management
+        ports:
+        - containerPort: 5672
+        - containerPort: 15672
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flower-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flower 
+  template:
+    metadata:
+      labels:
+        app: flower
+    spec:
+      containers:
+      - name: flower
+        image: mher/flower:latest
+        ports:
+        - containerPort: 5555
+        env:
+        - name: BROKER_URL
+          value: amqp://guest:guest@rabbitmq-service:5672//
+        - name: BROKER_API
+          value: http://guest:guest@rabbitmq-service:15672/api//
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-backend-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-backend 
+  template:
+    metadata:
+      labels:
+        app: apollo-backend
+    spec:
+      restartPolicy: Always
+      containers:
+      - name: apollo-backend
+        image: apollobackend
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+        env:
+        - name: SERVER_NAME
+          value: minerva
+        - name: SERVER_HOST
+          value: https://apollo-backend-service
+        - name: DOMAIN
+          value: apollo-backend-service
+        - name: STACK_NAME
+          value: minervaes-com
+        - name: BACKEND_CORS_ORIGINS
+          value: '["http://minerva.com:30312", "http://apollo-backend-service:80", "http://localhost", "http://localhost:4200", "http://localhost:3000", "http://localhost:8080", "https://localhost", "https://localhost:4200", "https://localhost:3000", "https://localhost:8080", "http://dev.minervaes.com", "https://stag.minervaes.com", "https://minervaes.com", "http://local.dockertoolbox.minervaes.com", "http://localhost.minervaes.com"]'
+        - name: PROJECT_NAME
+          value: Apollo
+        - name: SECRET_KEY
+          value: 5a039388b357b425d15ffe932bad1a47243f25ea8c9322605f213eeaed17a56d
+        - name: FIRST_SUPERUSER
+          value: admin@minervaes.com
+        - name: FIRST_SUPERUSER_PASSWORD
+          value: password
+        - name: FIRST_SUPERUSER_NAME
+          value: admin
+        - name: SMTP_TLS
+          value: "True"
+        - name: SMPT_PORT
+          value: "587"
+        - name: SMTP_HOST
+          value: ""
+        - name: SMTP_PASSWORD
+          value: ""
+        - name: EMAILS_ENABLED
+          value: "False"
+        - name: EMAILS_FROM_EMAIL
+          value: info@minervaes.com
+        - name: EMAILS_FROM_NAME
+          value: admin
+        - name: EMAIL_TEST_USER
+          value: user@e-mail.com
+        - name: USER_OPEN_REGISTRATION
+          value: "False"
+        - name: SENTRY_DSN
+          value: http://f9fc67b19e264d858cf9efc31cbdf2f0@sentry:9000/3
+        - name: ARES_CREATE_LIVE_LINEUPS_URL
+          value: http://ares-service:8000/live/create_lineups
+        - name: POSTGRES_SERVER
+          value: postgres-service
+        - name: POSTGRES_USER
+          value: postgres
+        - name: POSTGRES_PASSWORD
+          value: password
+        - name: POSTGRES_DB
+          value: apollo
+        - name: TEST_PG_DB
+          value: testing
+        - name: SCRATCH_PG_DB
+          value: scratch
+        - name: MONGO_URL
+          value: mongodb-service
+        - name: MONGO_PORT
+          value: "27017"
+        - name: MONGO_URI
+          value: mongodb://mongodb-service:27017
+        - name: REDIS_HOST
+          value: redis-service
+        - name: REDIS_PORT
+          value: "6379"
+        - name: RABBIT_HOST
+          value: rabbitmq-service
+        - name: RABBIT_PORT
+          value: "5672"
+        - name: RABBIT_USER
+          value: guest
+        - name: RABBIT_PASSWORD
+          value: guest
+        - name: RABBIT_JULIA_QUEUE
+          value: julia-queue
+        - name: DFN_USERNAME
+          value: engjat94@gmail.com
+        - name: DFN_PASSWORD
+          value: Paleale324
+        - name: ROTO_USERNAME
+          value: engjat94@gmail.com
+        - name: ROTO_PASSWORD
+          value: 1nSj0JAic4bq
+        - name: DK_DATAPULL_USERNAME
+          value: blakeejohnson39@gmail.com
+        - name: DK_DATAPULL_PASSWORD
+          value: A20338479bj!
+        - name: DK_USERNAME
+          value: engjat94@gmail.com
+        - name: DK_PASSWORD
+          value: O9W1muf@8924
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-frontend-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-frontend
+  template:
+    metadata:
+      labels:
+        app: apollo-frontend
+    spec:
+      containers:
+      - name: apollo-frontend
+        image: apollofrontend
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+        env:
+        - name: REACT_APP_DOMAIN_DEV
+          value: apollo-backend-service
+        - name: REACT_APP_NAME
+          value: apollo-frontend
+        - name: REACT_APP_ENV
+          value: development
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-worker-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-worker
+    spec:
+      containers:
+      - name: apollo-worker
+        image: celeryworker
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: SERVER_NAME
+          value: minerva
+        - name: SERVER_HOST
+          value: https://apollo-backend-service
+        - name: DOMAIN
+          value: apollo-backend-service
+        - name: STACK_NAME
+          value: minervaes-com
+        - name: BACKEND_CORS_ORIGINS
+          value: '["http://minerva.com:30312", "http://apollo-backend-service:80", "http://localhost", "http://localhost:4200", "http://localhost:3000", "http://localhost:8080", "https://localhost", "https://localhost:4200", "https://localhost:3000", "https://localhost:8080", "http://dev.minervaes.com", "https://stag.minervaes.com", "https://minervaes.com", "http://local.dockertoolbox.minervaes.com", "http://localhost.minervaes.com"]'
+        - name: PROJECT_NAME
+          value: Apollo
+        - name: SECRET_KEY
+          value: 5a039388b357b425d15ffe932bad1a47243f25ea8c9322605f213eeaed17a56d
+        - name: FIRST_SUPERUSER
+          value: admin@minervaes.com
+        - name: FIRST_SUPERUSER_PASSWORD
+          value: password
+        - name: FIRST_SUPERUSER_NAME
+          value: admin
+        - name: SMTP_TLS
+          value: "True"
+        - name: SMPT_PORT
+          value: "587"
+        - name: SMTP_HOST
+          value: ""
+        - name: SMTP_PASSWORD
+          value: ""
+        - name: EMAILS_ENABLED
+          value: "False"
+        - name: EMAILS_FROM_EMAIL
+          value: info@minervaes.com
+        - name: EMAILS_FROM_NAME
+          value: admin
+        - name: EMAIL_TEST_USER
+          value: user@e-mail.com
+        - name: USER_OPEN_REGISTRATION
+          value: "False"
+        - name: SENTRY_DSN
+          value: http://f9fc67b19e264d858cf9efc31cbdf2f0@sentry:9000/3
+        - name: ARES_CREATE_LIVE_LINEUPS_URL
+          value: http://ares-service:8000/live/create_lineups
+        - name: POSTGRES_SERVER
+          value: postgres-service
+        - name: POSTGRES_USER
+          value: postgres
+        - name: POSTGRES_PASSWORD
+          value: password
+        - name: POSTGRES_DB
+          value: apollo
+        - name: TEST_PG_DB
+          value: testing
+        - name: SCRATCH_PG_DB
+          value: scratch
+        - name: MONGO_URL
+          value: mongodb-service
+        - name: MONGO_PORT
+          value: "27017"
+        - name: MONGO_URI
+          value: mongodb://mongodb-service:27017
+        - name: REDIS_HOST
+          value: redis-service
+        - name: REDIS_PORT
+          value: "6379"
+        - name: RABBIT_HOST
+          value: rabbitmq-service
+        - name: RABBIT_PORT
+          value: "5672"
+        - name: RABBIT_USER
+          value: guest
+        - name: RABBIT_PASSWORD
+          value: guest
+        - name: RABBIT_JULIA_QUEUE
+          value: julia-queue
+        - name: DFN_USERNAME
+          value: engjat94@gmail.com
+        - name: DFN_PASSWORD
+          value: Paleale324
+        - name: ROTO_USERNAME
+          value: engjat94@gmail.com
+        - name: ROTO_PASSWORD
+          value: 1nSj0JAic4bq
+        - name: DK_DATAPULL_USERNAME
+          value: blakeejohnson39@gmail.com
+        - name: DK_DATAPULL_PASSWORD
+          value: A20338479bj!
+        - name: DK_USERNAME
+          value: engjat94@gmail.com
+        - name: DK_PASSWORD
+          value: O9W1muf@8924
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: artemis-backend-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: artemis-backend 
+  template:
+    metadata:
+      labels:
+        app: artemis-backend
+    spec:
+      restartPolicy: Always
+      containers:
+      - name: artemis-backend
+        image: artemis-backend
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+        env:
+        - name: SERVER_NAME
+          value: minerva
+        - name: SERVER_HOST
+          value: https://artemis-backend-service
+        - name: DOMAIN
+          value: artemis-backend-service
+        - name: STACK_NAME
+          value: minervaes-com
+        - name: BACKEND_CORS_ORIGINS
+          value: '["http://minerva.com:30312", "http://artemis-backend-service:80", "http://localhost", "http://localhost:4200", "http://localhost:3000", "http://localhost:8080", "https://localhost", "https://localhost:4200", "https://localhost:3000", "https://localhost:8080", "http://dev.minervaes.com", "https://stag.minervaes.com", "https://minervaes.com", "http://local.dockertoolbox.minervaes.com", "http://localhost.minervaes.com"]'
+        - name: PROJECT_NAME
+          value: Artemis
+        - name: SECRET_KEY
+          value: 5a039388b357b425d15ffe932bad1a47243f25ea8c9322605f213eeaed17a56d
+        - name: FIRST_SUPERUSER
+          value: admin@minervaes.com
+        - name: FIRST_SUPERUSER_PASSWORD
+          value: password
+        - name: FIRST_SUPERUSER_NAME
+          value: admin
+        - name: SMTP_TLS
+          value: "True"
+        - name: SMPT_PORT
+          value: "587"
+        - name: SMTP_HOST
+          value: ""
+        - name: SMTP_PASSWORD
+          value: ""
+        - name: EMAILS_ENABLED
+          value: "False"
+        - name: EMAILS_FROM_EMAIL
+          value: info@minervaes.com
+        - name: EMAILS_FROM_NAME
+          value: admin
+        - name: EMAIL_TEST_USER
+          value: user@e-mail.com
+        - name: USER_OPEN_REGISTRATION
+          value: "False"
+        - name: SENTRY_DSN
+          value: ""
+        - name: POSTGRES_SERVER
+          value: postgres-service
+        - name: POSTGRES_USER
+          value: postgres
+        - name: POSTGRES_PASSWORD
+          value: password
+        - name: POSTGRES_DB
+          value: artemis
+        - name: TEST_PG_DB
+          value: artemis-testing
+        - name: SCRATCH_PG_DB
+          value: artemis-scratch
+        - name: MONGO_URL
+          value: mongodb-service
+        - name: MONGO_PORT
+          value: "27017"
+        - name: MONGO_DATABASE_URI
+          value: mongodb://mongodb-service:27017
+        - name: REDIS_HOST
+          value: redis-service
+        - name: REDIS_PORT
+          value: "6379"
+        - name: REDIS_OM_URL
+          value: redis://:password@redis-service:6379
+        - name: RABBIT_HOST
+          value: rabbitmq-service
+        - name: RABBIT_PORT
+          value: "5672"
+        - name: RABBIT_USER
+          value: guest
+        - name: RABBIT_PASSWORD
+          value: guest
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: artemis-worker-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: artemis-worker
+  template:
+    metadata:
+      labels:
+        app: artemis-worker
+    spec:
+      containers:
+      - name: artemis-worker
+        image: artemis-celeryworker
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: SERVER_NAME
+          value: minerva
+        - name: SERVER_HOST
+          value: https://artemis-backend-service
+        - name: DOMAIN
+          value: artemis-backend-service
+        - name: STACK_NAME
+          value: minervaes-com
+        - name: BACKEND_CORS_ORIGINS
+          value: '["http://minerva.com:30312", "http://artemis-backend-service:80", "http://localhost", "http://localhost:4200", "http://localhost:3000", "http://localhost:8080", "https://localhost", "https://localhost:4200", "https://localhost:3000", "https://localhost:8080", "http://dev.minervaes.com", "https://stag.minervaes.com", "https://minervaes.com", "http://local.dockertoolbox.minervaes.com", "http://localhost.minervaes.com"]'
+        - name: PROJECT_NAME
+          value: Artemis
+        - name: SECRET_KEY
+          value: 5a039388b357b425d15ffe932bad1a47243f25ea8c9322605f213eeaed17a56d
+        - name: FIRST_SUPERUSER
+          value: admin@minervaes.com
+        - name: FIRST_SUPERUSER_PASSWORD
+          value: password
+        - name: FIRST_SUPERUSER_NAME
+          value: admin
+        - name: SMTP_TLS
+          value: "True"
+        - name: SMPT_PORT
+          value: "587"
+        - name: SMTP_HOST
+          value: ""
+        - name: SMTP_PASSWORD
+          value: ""
+        - name: EMAILS_ENABLED
+          value: "False"
+        - name: EMAILS_FROM_EMAIL
+          value: info@minervaes.com
+        - name: EMAILS_FROM_NAME
+          value: admin
+        - name: EMAIL_TEST_USER
+          value: user@e-mail.com
+        - name: USER_OPEN_REGISTRATION
+          value: "False"
+        - name: SENTRY_DSN
+          value: ""
+        - name: POSTGRES_SERVER
+          value: postgres-service
+        - name: POSTGRES_USER
+          value: postgres
+        - name: POSTGRES_PASSWORD
+          value: password
+        - name: POSTGRES_DB
+          value: artemis
+        - name: TEST_PG_DB
+          value: artemis-testing
+        - name: SCRATCH_PG_DB
+          value: artemis-scratch
+        - name: MONGO_URL
+          value: mongodb-service
+        - name: MONGO_PORT
+          value: "27017"
+        - name: MONGO_DATABASE_URI
+          value: mongodb://mongodb-service:27017
+        - name: REDIS_HOST
+          value: redis-service
+        - name: REDIS_PORT
+          value: "6379"
+        - name: REDIS_OM_URL
+          value: redis://:password@redis-service:6379
+        - name: RABBIT_HOST
+          value: rabbitmq-service
+        - name: RABBIT_PORT
+          value: "5672"
+        - name: RABBIT_USER
+          value: guest
+        - name: RABBIT_PASSWORD
+          value: guest
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: julia-worker-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: julia-worker
+  template:
+    metadata:
+      labels:
+        app: julia-worker
+    spec:
+      containers:
+      - name: juliaworker
+        image: juliaworker
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: DEBUG
+          value: "false"
+        - name: APOLLO_HOST
+          value: http://apollo-backend-service:80/
+        - name: APOLLO_APP_NAME
+          value: apollo
+        - name: APOLLO_VERSION
+          value: v1
+        - name: APOLLO_POSTGRES
+          value: postgresdb
+        - name: RABBIT_HOST
+          value: rabbitmq-service
+        - name: RABBIT_VIRTUAL_HOST
+          value: "/"
+            # command: ["sleep", "10000"]
+        command: ["julia", "--project=.", "scripts/start_rabbit_worker.jl"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-service
+  namespace: default
+spec:
+  selector:
+    app: postgres
+  ports:
+    - protocol: TCP
+      port: 5432
+      targetPort: 5432
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pgadmin-service
+  namespace: default
+spec:
+  selector:
+    app: pgadmin
+  ports:
+    - protocol: TCP
+      port: 80
+      nodePort: 30050
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-service
+  namespace: default
+spec:
+  selector:
+    app: mongodb
+  ports:
+    - protocol: TCP
+      port: 27017
+      targetPort: 27017
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo-express-service
+  namespace: default
+spec:
+  selector:
+    app: mongo-express
+  ports:
+    - protocol: TCP
+      port: 8081
+      targetPort: 8081
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-service
+  namespace: default
+spec:
+  selector:
+    app: redis
+  ports:
+    - protocol: TCP
+      port: 6379
+      targetPort: 6379
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redisinsight-service
+spec:
+  type: LoadBalancer
+  ports:
+    - port: 80
+      targetPort: 8001
+  selector:
+    app: redisinsight
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq-management-service
+spec:
+  selector:
+    app: rabbitmq
+  ports:
+    - name: rabbitmq-management
+      protocol: TCP
+      port: 15672
+      targetPort: 15672
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq-service
+spec:
+  selector:
+    app: rabbitmq
+  ports:
+    - name: rabbitmq
+      protocol: TCP
+      port: 5672
+      targetPort: 5672
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: flower-service
+spec:
+  selector:
+    app: flower
+  ports:
+    - name: flower
+      protocol: TCP
+      port: 5555
+      targetPort: 5555
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: apollo-backend-service
+spec:
+  selector:
+    app: apollo-backend
+  ports:
+    - name: apollo-backend
+      protocol: TCP
+      port: 80
+      targetPort: 80
+  type: LoadBalancer
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: apollo-frontend-service
+spec:
+  selector:
+    app: apollo-frontend
+  ports:
+    - name: apollo-frontend
+      protocol: TCP
+      port: 80
+      targetPort: 80
+  type: LoadBalancer
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: artemis-backend-service
+spec:
+  selector:
+    app: artemis-backend
+  ports:
+    - name: artemis-backend
+      protocol: TCP
+      port: 80
+      targetPort: 80
+  type: LoadBalancer
