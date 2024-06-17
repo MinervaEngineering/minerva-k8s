@@ -1,0 +1,15 @@
+stages: 
+  - deploy
+
+deploy-job:      # This job runs in the deploy stage.
+  stage: deploy
+  environment: production
+  script:
+    - cd templates
+    - kubectl apply -f istio-init.yaml
+    - kubectl apply -f istio-minikube.yaml
+    - kubectl apply -f label-default-namespace.yaml
+    - kubectl apply -f core-istio.yaml  # doesn't do much at the moment
+    - kubectl apply -f core.yaml
+    - helm install minerva-airflow ./minerva-airflow/
+    - echo "Application successfully deployed."
