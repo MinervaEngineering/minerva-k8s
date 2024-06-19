@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: redisinsight
-        image: registry.minerva.lan:5000/redisinsight:latest
+        image: redisinsight:latest
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - name: db

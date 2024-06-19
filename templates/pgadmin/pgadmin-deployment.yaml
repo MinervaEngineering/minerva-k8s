@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: pgadmin
-        image: registry.minerva.lan:5000/pgadmin4:latest
+        image: pgadmin4:latest
         ports:
         - containerPort: 80
         env:

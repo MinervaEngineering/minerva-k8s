@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: mongo-express
-        image: registry.minerva.lan:5000/mongo-express:latest
+        image: mongo-express:latest
         ports:
         - containerPort: 8081
         env:
