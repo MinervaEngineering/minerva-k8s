@@ -6,10 +6,14 @@ deploy-job:      # This job runs in the deploy stage.
   environment: production
   script:
     - cd templates
-    - kubectl apply -f istio-init.yaml
-    - kubectl apply -f istio-minikube.yaml
-    - kubectl apply -f label-default-namespace.yaml
-    - kubectl apply -f core-istio.yaml  # doesn't do much at the moment
-    - kubectl apply -f core.yaml
-    - helm install minerva-airflow ./minerva-airflow/
+    - kubectl apply -f apollo-backend/apollo-backend-deployment.yaml
+    - kubectl apply -f apollo-backend/apollo-backend-service.yaml
+    - kubectl apply -f apollo-frontend/apollo-frontend-deployment.yaml
+    - kubectl apply -f apollo-frontend/apollo-frontend-service.yaml
+    - kubectl apply -f apollo-worker/apollo-worker-deployment.yaml
+    - kubectl apply -f artemis-backend/artemis-backend-deployment.yaml
+    - kubectl apply -f artemis-backend/artemis-backend-service.yaml
+    - kubectl apply -f artemis-worker/atremis-worker-deployment.yaml
+    - kubectl apply -f artemis-worker/artemis-worker-service.yaml
+    - kubectl apply -f julia-worker/julia-worker-deployment.yaml
     - echo "Application successfully deployed."
