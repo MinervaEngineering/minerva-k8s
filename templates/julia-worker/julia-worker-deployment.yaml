@@ -35,5 +35,3 @@ spec:
           value: "/"
             # command: ["sleep", "10000"]
         command: ["julia", "--project=.", "scripts/start_rabbit_worker.jl"]
-      imagePullSecrets:
-      - name: regcred

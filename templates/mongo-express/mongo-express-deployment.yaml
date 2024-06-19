@@ -24,5 +24,3 @@ spec:
             value: mongodb-service
           - name: ME_CONFIG_MONGODB_PORT
             value: "27017"
-      imagePullSecrets:
-      - name: regcred

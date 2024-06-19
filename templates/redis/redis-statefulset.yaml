@@ -20,5 +20,3 @@ spec:
         ports:
         - containerPort: 6379
         command: ["/bin/sh", "-c", "redis-server --requirepass password", "config set stop-writes-on-bgsave-error no"]
-      imagePullSecrets:
-      - name: regcred

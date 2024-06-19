@@ -57,8 +57,6 @@ spec:
           mountPath: /data
         - name: redis-config
           mountPath: /etc/redis
-      imagePullSecrets:
-      - name: regcred
       volumes:
       - name: redis-config
         emptyDir: {}

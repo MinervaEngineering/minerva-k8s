@@ -22,8 +22,6 @@ spec:
         volumeMounts:
           - name: mongo-pv-storage
             mountPath: /data/db
-      imagePullSecrets:
-      - name: regcred
       volumes:
         - name: mongo-pv-storage
           persistentVolumeClaim:

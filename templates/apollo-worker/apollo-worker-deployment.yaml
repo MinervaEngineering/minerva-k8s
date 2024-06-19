@@ -109,5 +109,3 @@ spec:
           value: engjat94@gmail.com
         - name: DK_PASSWORD
           value: O9W1muf@8924
-      imagePullSecrets:
-      - name: regcred

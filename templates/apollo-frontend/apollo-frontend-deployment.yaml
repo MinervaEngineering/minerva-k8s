@@ -27,5 +27,3 @@ spec:
           value: apollo-frontend
         - name: REACT_APP_ENV
           value: development
-      imagePullSecrets:
-      - name: regcred

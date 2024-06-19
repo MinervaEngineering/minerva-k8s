@@ -94,5 +94,3 @@ spec:
           value: guest
         - name: RABBIT_PASSWORD
           value: guest
-      imagePullSecrets:
-      - name: regcred
