@@ -16,7 +16,7 @@ spec:
     spec:
       initContainers:
       - name: config
-        image: registry.minerva.lan:5000/redis:latest
+        image: redis:latest
         command: ["sh", "-c"]
         args:
           - |
@@ -46,7 +46,7 @@ spec:
           mountPath: /tmp/redis
       containers:
       - name: redis
-        image: registry.minerva.lan:5000/redis:latest
+        image: redis:latest
         command: ["redis-server"]
         args: ["/etc/redis/redis.conf"]
         ports:
@@ -68,8 +68,8 @@ spec:
       name: data
     spec:
       accessModes: ["ReadWriteOnce"]
-      storageClassName: "redis-storage"
       resources:
         requests:
           storage: 1Gi
+      storageClassName: "redis-storage"
 
