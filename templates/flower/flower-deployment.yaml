@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: flower
-        image: 192.168.200.11:31774/flower:0.9.7
+        image: registry.minerva.lan:5000/flower:0.9.7
         ports:
         - containerPort: 5555
         env:

@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: mongodb
-        image: 192.168.200.11:31774/mongo:4.4.18
+        image: registry.minerva.lan:5000/mongo:4.4.18
         ports:
         - containerPort: 27017
         volumeMounts:

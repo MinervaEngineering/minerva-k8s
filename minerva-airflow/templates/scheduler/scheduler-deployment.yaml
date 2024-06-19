@@ -68,7 +68,7 @@ spec:
         - name: wait-for-airflow-migrations
           resources:
             {}
-          image: 192.168.200.11:31774/athena:latest
+          image: registry.minerva.lan:5000/athena:latest
           imagePullPolicy: IfNotPresent
           securityContext: 
             allowPrivilegeEscalation: false
@@ -130,7 +130,7 @@ spec:
       containers:
         # Always run the main scheduler container.
         - name: scheduler
-          image: 192.168.200.11:31774/athena:latest
+          image: registry.minerva.lan:5000/athena:latest
           imagePullPolicy: IfNotPresent
           securityContext: 
             allowPrivilegeEscalation: false
@@ -222,7 +222,7 @@ spec:
         - name: scheduler-log-groomer
           resources:
             {}
-          image: 192.168.200.11:31774/athena:latest
+          image: registry.minerva.lan:5000/athena:latest
           imagePullPolicy: IfNotPresent
           securityContext: 
             allowPrivilegeEscalation: false

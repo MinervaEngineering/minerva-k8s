@@ -60,7 +60,7 @@ spec:
         - name: wait-for-airflow-migrations
           resources:
             {}
-          image: 192.168.200.11:31774/athena:latest
+          image: registry.minerva.lan:5000/athena:latest
           imagePullPolicy: IfNotPresent
           securityContext: 
             allowPrivilegeEscalation: false
@@ -121,7 +121,7 @@ spec:
                   key: connection
       containers:
         - name: triggerer
-          image: 192.168.200.11:31774/athena:latest
+          image: registry.minerva.lan:5000/athena:latest
           imagePullPolicy: IfNotPresent
           securityContext: 
             allowPrivilegeEscalation: false
@@ -201,7 +201,7 @@ spec:
         - name: triggerer-log-groomer
           resources:
             {}
-          image: 192.168.200.11:31774/athena:latest
+          image: registry.minerva.lan:5000/athena:latest
           imagePullPolicy: IfNotPresent
           securityContext: 
             allowPrivilegeEscalation: false

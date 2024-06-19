@@ -55,7 +55,7 @@ spec:
       hostIPC: false
       containers:
         - name: postgresql
-          image: 192.168.200.11:31774/bitnami/postgresql:11
+          image: registry.minerva.lan:5000/bitnami/postgresql:11
           imagePullPolicy: "IfNotPresent"
           securityContext:
             allowPrivilegeEscalation: false

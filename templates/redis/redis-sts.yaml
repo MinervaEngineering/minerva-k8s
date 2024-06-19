@@ -16,7 +16,7 @@ spec:
     spec:
       initContainers:
       - name: config
-        image: 192.168.200.11:31774/redis:latest
+        image: registry.minerva.lan:5000/redis:latest
         command: ["sh", "-c"]
         args:
           - |
@@ -46,7 +46,7 @@ spec:
           mountPath: /tmp/redis
       containers:
       - name: redis
-        image: 192.168.200.11:31774/redis:latest
+        image: registry.minerva.lan:5000/redis:latest
         command: ["redis-server"]
         args: ["/etc/redis/redis.conf"]
         ports:

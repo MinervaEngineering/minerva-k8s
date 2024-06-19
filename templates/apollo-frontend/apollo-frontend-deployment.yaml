@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: apollo-frontend
-        image: 192.168.200.11:31774/apollofrontend:latest
+        image: registry.minerva.lan:5000/apollo/frontend:latest
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 80

@@ -5,7 +5,7 @@ metadata:
 spec:
   containers:
   - name: apollobackend
-    image: 192.168.200.11:31774/apollobackend:latest
+    image: registry.minerva.lan:5000/apollobackend:latest
   imagePullSecrets:
   - name: regcred
 

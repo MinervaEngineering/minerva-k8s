@@ -41,7 +41,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: statsd
-          image: 192.168.200.11:31774/prometheus/statsd-exporter:v0.22.8
+          image: registry.minerva.lan:5000/prometheus/statsd-exporter:v0.22.8
           imagePullPolicy: IfNotPresent
           securityContext: 
             allowPrivilegeEscalation: false

@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: juliaworker
-        image: 192.168.200.11:31774/juliaworker:latest
+        image: registry.minerva.lan:5000/ares.jl/juliaworker:latest
         imagePullPolicy: IfNotPresent
         env:
         - name: DEBUG
