@@ -1,8 +1,0 @@
-installation:
-  cni:
-    type: Calico
-  calicoNetwork:
-    bgp: Disabled
-    ipPools:
-    - cidr: 10.10.0.0/16
-      encapsulation: VXLAN
