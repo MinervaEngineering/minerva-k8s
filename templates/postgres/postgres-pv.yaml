@@ -1,17 +1,15 @@
----
-kind: PersistentVolume
 apiVersion: v1
+kind: PersistentVolume
 metadata:
-  name: postgres-pv
+  name: postgres-volume
+  labels:
+    type: local
+    app: postgres
 spec:
-  storageClassName: postgres-pv
-  capacity: 
-    storage: 2000Gi
+  storageClassName: manual
+  capacity:
+    storage: 10Gi
   accessModes:
     - ReadWriteMany
-  mountOptions:
-    - hard
-    - nfsvers=4.1
-  nfs:
-    path: /mnt/tank/apollo/
-    server: 192.168.200.10
+  hostPath:
+    path: /data/postgresql
