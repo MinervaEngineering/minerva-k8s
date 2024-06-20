@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: redisinsight
-        image: redisinsight:latest
+        image: redislabs/redisinsight:latest
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - name: db
