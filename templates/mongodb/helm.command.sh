@@ -1,0 +1,1 @@
+helm install mongo --set shards=4,configsvr.replicaCount=3,shardsvr.dataNode.replicaCount=2,auth.rootPassword=SecurePassword oci://registry-1.docker.io/bitnamicharts/mongodb-sharded
