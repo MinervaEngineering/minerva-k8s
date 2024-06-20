@@ -1,17 +1,38 @@
----
-kind: PersistentVolume
 apiVersion: v1
+kind: PersistentVolume
 metadata:
-  name: mongo-pv
+  name: mongo-pv-0
 spec:
-  storageClassName: mongo-pv
-  capacity: 
-    storage: 2000Gi
+  capacity:
+    storage: 5Gi
   accessModes:
-    - ReadWriteMany
-  mountOptions:
-    - hard
-    - nfsvers=4.1
-  nfs:
-    path: /mnt/tank/apollo/
-    server: 192.168.200.10
+    - ReadWriteOnce
+  storageClassName: mongo-storage-class
+  hostPath:
+    path: "/mnt/data/mongo-0"
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mongo-pv-1
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: mongo-storage-class
+  hostPath:
+    path: "/mnt/data/mongo-1"
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mongo-pv-2
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: mongo-storage-class
+  hostPath:
+    path: "/mnt/data/mongo-2"
