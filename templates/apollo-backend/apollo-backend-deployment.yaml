@@ -67,9 +67,9 @@ spec:
         - name: POSTGRES_SERVER
           value: postgres-service
         - name: POSTGRES_USER
-          value: postgres
+          value: pg_user
         - name: POSTGRES_PASSWORD
-          value: password
+          value: SecurePassword
         - name: POSTGRES_DB
           value: apollo
         - name: TEST_PG_DB
