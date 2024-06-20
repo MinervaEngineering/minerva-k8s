@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: pgadmin
-        image: pgadmin4:latest
+        image: elestio/pgadmin
         ports:
         - containerPort: 80
         env:
