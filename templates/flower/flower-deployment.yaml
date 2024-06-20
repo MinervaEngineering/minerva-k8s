@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: flower
-        image: flower:0.9.7
+        image: mher/flower:0.9.7
         ports:
         - containerPort: 5555
         env:
