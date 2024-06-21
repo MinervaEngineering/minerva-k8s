@@ -6,14 +6,9 @@ deploy-job:      # This job runs in the deploy stage.
   environment: production
   script:
     - cd templates
-    - kubectl apply -f apollo-backend/apollo-backend-deployment.yaml
-    - kubectl apply -f apollo-backend/apollo-backend-service.yaml
-    - kubectl apply -f apollo-frontend/apollo-frontend-deployment.yaml
-    - kubectl apply -f apollo-frontend/apollo-frontend-service.yaml
-    - kubectl apply -f apollo-worker/apollo-worker-deployment.yaml
-    - kubectl apply -f artemis-backend/artemis-backend-deployment.yaml
-    - kubectl apply -f artemis-backend/artemis-backend-service.yaml
-    - kubectl apply -f artemis-worker/atremis-worker-deployment.yaml
-    - kubectl apply -f artemis-worker/artemis-worker-service.yaml
-    - kubectl apply -f julia-worker/julia-worker-deployment.yaml
-    - echo "Application successfully deployed."
+    - kubectl apply -f apollo-backend
+    - kubectl apply -f apollo-backend
+    - kubectl apply -f apollo-frontend
+    - kubectl apply -f apollo-frontend
+    - kubectl apply -f apollo-worker
+    - echo "Apollo successfully deployed."

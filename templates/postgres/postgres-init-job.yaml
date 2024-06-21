@@ -1,0 +1,36 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: postgres-init-job
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: init-db
+        image: postgres:14
+        imagePullPolicy: IfNotPresent
+        envFrom:
+        - configMapRef:
+            name: postgres-secret
+        command:
+        - "/bin/sh"
+        - "-c"
+        - |
+          until pg_isready -h localhost -p 5432; do
+            echo "Waiting for postgres to start"
+            sleep 2
+          done
+          psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
+              CREATE DATABASE apollo;
+              GRANT ALL PRIVILEGES ON DATABASE apollo TO $POSTGRES_USER;
+              CREATE DATABASE artemis;
+              GRANT ALL PRIVILEGES ON DATABASE artemis TO $POSTGRES_USER;
+          EOSQL
+        volumeMounts:
+        - name: postgresdata
+          mountPath: /var/lib/postgresql/data
+      volumes:
+      - name: postgresdata
+        persistentVolumeClaim:
+          claimName: postgres-volume-claim
