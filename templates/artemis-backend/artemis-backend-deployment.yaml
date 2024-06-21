@@ -63,11 +63,11 @@ spec:
         - name: SENTRY_DSN
           value: ""
         - name: POSTGRES_SERVER
-          value: postgres-service
+          value: postgres-postgresql-ha-pgpool.default.svc.cluster.local
         - name: POSTGRES_USER
-          value: pg_user
+          value: postgres
         - name: POSTGRES_PASSWORD
-          value: SecurePassword
+          value: 1Fnqe9Tgeh
         - name: POSTGRES_DB
           value: artemis
         - name: TEST_PG_DB

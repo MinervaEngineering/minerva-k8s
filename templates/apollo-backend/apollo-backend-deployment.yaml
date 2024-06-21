@@ -65,11 +65,11 @@ spec:
         - name: ARES_CREATE_LIVE_LINEUPS_URL
           value: http://ares-service:8000/live/create_lineups
         - name: POSTGRES_SERVER
-          value: postgres-service
+          value: postgres-postgresql-ha-pgpool.default.svc.cluster.local 
         - name: POSTGRES_USER
-          value: pg_user
+          value: postgres
         - name: POSTGRES_PASSWORD
-          value: SecurePassword
+          value: 1Fnqe9Tgeh 
         - name: POSTGRES_DB
           value: apollo
         - name: TEST_PG_DB
