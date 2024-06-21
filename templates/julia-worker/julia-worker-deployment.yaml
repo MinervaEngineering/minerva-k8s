@@ -28,7 +28,7 @@ spec:
         - name: APOLLO_VERSION
           value: v1
         - name: APOLLO_POSTGRES
-          value: postgresdb
+          value: postgres-postgresql-ha-pgpool.default.svc.cluster.local
         - name: RABBIT_HOST
           value: rabbitmq-service
         - name: RABBIT_VIRTUAL_HOST
