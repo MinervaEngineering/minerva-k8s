@@ -6,9 +6,11 @@ deploy-job:      # This job runs in the deploy stage.
   environment: production
   script:
     - cd templates
-    - kubectl apply -f apollo-backend
-    - kubectl apply -f apollo-backend
-    - kubectl apply -f apollo-frontend
-    - kubectl apply -f apollo-frontend
-    - kubectl apply -f apollo-worker
+    # To-Do: Alternatively, we could try to wrap with a wait command; or...
+    - kubectl apply -f apollo-backend --validate=false
+    - kubectl apply -f apollo-backend --validate=false
+    - kubectl apply -f apollo-frontend --validate=false
+    - kubectl apply -f apollo-frontend --validate=false
+    - kubectl apply -f apollo-worker --validate=false
+    # To-Do: ... add a get service, grab IP and curl the openapi endpoint
     - echo "Apollo successfully deployed."
