@@ -17,7 +17,7 @@ spec:
       containers:
       - name: apollo-frontend
         image: registry.minerva.lan:5000/apollo/frontend:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         ports:
         - containerPort: 80
         env:

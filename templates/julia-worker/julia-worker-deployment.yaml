@@ -17,7 +17,11 @@ spec:
       containers:
       - name: juliaworker
         image: registry.minerva.lan:5000/ares.jl/juliaworker:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
+        resources:
+          limits:
+            memory: "3Gi"
+            cpu: "1000m"
         env:
         - name: DEBUG
           value: "false"
@@ -33,5 +37,5 @@ spec:
           value: rabbitmq-service
         - name: RABBIT_VIRTUAL_HOST
           value: "/"
-          # command: ["sleep", "10000"]
+        #command: ["sleep", "10000"]
         command: ["julia", "--project=.", "scripts/start_rabbit_worker.jl"]

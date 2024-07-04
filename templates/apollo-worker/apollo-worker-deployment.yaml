@@ -17,7 +17,14 @@ spec:
       containers:
       - name: apollo-worker
         image: registry.minerva.lan:5000/apollo/celeryworker:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
+        resources:
+          requests:
+            memory: "500Mi"
+            cpu: "500m"
+          limits:
+            memory: "16Gi"
+            cpu: "8000m"
         env:
         - name: SERVER_NAME
           value: minerva

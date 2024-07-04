@@ -18,7 +18,14 @@ spec:
       containers:
       - name: apollo-backend
         image: registry.minerva.lan:5000/apollo/backend:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "1000m"
+          limits:
+            memory: "16Gi"
+            cpu: "8000m"
         ports:
         - containerPort: 80
         env:
@@ -112,3 +119,5 @@ spec:
           value: engjat94@gmail.com
         - name: DK_PASSWORD
           value: O9W1muf@8924
+        - name: MAX_WORKERS
+          value: "16"
