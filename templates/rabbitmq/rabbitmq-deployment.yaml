@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   name: rabbitmq-deployment
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       app: rabbitmq
@@ -16,6 +16,10 @@ spec:
       containers:
       - name: rabbitmq
         image: rabbitmq:3-management
+        resources:
+          requests:
+            memory: "4Gi"
+            cpu: "2000m"
         ports:
         - containerPort: 5672
         - containerPort: 15672

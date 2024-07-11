@@ -7,8 +7,8 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: julia-worker-deployment
-  minReplicas: 3
-  maxReplicas: 200
+  minReplicas: 30
+  maxReplicas: 150
   metrics:
   - type: Resource
     resource:

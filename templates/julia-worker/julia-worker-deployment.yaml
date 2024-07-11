@@ -5,7 +5,7 @@ metadata:
   name: julia-worker-deployment
   namespace: default
 spec:
-  replicas: 1
+  replicas: 30
   selector:
     matchLabels:
       app: julia-worker
@@ -26,13 +26,13 @@ spec:
         - name: DEBUG
           value: "false"
         - name: APOLLO_HOST
-          value: http://apollo-backend-service:80/
+          value: http://apollo-backend-service:80
         - name: APOLLO_APP_NAME
           value: apollo
         - name: APOLLO_VERSION
           value: v1
         - name: APOLLO_POSTGRES
-          value: postgres-postgresql-ha-pgpool.default.svc.cluster.local
+          value: postgresdb
         - name: RABBIT_HOST
           value: rabbitmq-service
         - name: RABBIT_VIRTUAL_HOST
