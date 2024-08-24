@@ -4,6 +4,7 @@ stages:
 debug:
   stage: deploy
   script:
+    - export KUBECONFIG=$HOME/.kube/config
     - echo $KUBECONFIG
     - kubectl get nodes
 
