@@ -16,13 +16,15 @@ spec:
     spec:
       containers:
       - name: mongo-express
-        image: 192.168.200.11:31774/mongo-express:latest
+        image: mongo-express:latest
         ports:
         - containerPort: 8081
         env:
-          - name: ME_CONFIG_MONGODB_SERVER
-            value: mongodb-service
+          - name: ME_CONFIG_MONGODB_URL
+            value: mongodb://root:SecurePassword@mongo-mongodb-sharded.default.svc.cluster.local:27017/db?authSource=admin&tls=false
           - name: ME_CONFIG_MONGODB_PORT
             value: "27017"
-      imagePullSecrets:
-      - name: regcred
+          - name: ME_CONFIG_AUTH_USERNAME
+            value: "root"
+          - name: ME_CONFIG_AUTH_PASSWORD
+            value: "SecurePassword"

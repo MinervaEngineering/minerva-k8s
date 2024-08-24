@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: flower
-        image: 192.168.200.11:31774/flower:0.9.7
+        image: mher/flower:0.9.7
         ports:
         - containerPort: 5555
         env:
@@ -24,5 +24,3 @@ spec:
           value: amqp://guest:guest@rabbitmq-service:5672//
         - name: BROKER_API
           value: http://guest:guest@rabbitmq-service:15672/api//
-      imagePullSecrets:
-      - name: regcred

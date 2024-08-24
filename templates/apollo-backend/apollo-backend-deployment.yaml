@@ -17,8 +17,15 @@ spec:
       restartPolicy: Always
       containers:
       - name: apollo-backend
-        image: 192.168.200.11:31774/apollobackend:latest
-        imagePullPolicy: IfNotPresent
+        image: registry.minerva.lan:5000/apollo/backend:latest
+        imagePullPolicy: Always
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "1000m"
+          limits:
+            memory: "16Gi"
+            cpu: "8000m"
         ports:
         - containerPort: 80
         env:
@@ -65,11 +72,11 @@ spec:
         - name: ARES_CREATE_LIVE_LINEUPS_URL
           value: http://ares-service:8000/live/create_lineups
         - name: POSTGRES_SERVER
-          value: postgres-service
+          value: postgres-postgresql-ha-pgpool.default.svc.cluster.local 
         - name: POSTGRES_USER
           value: postgres
         - name: POSTGRES_PASSWORD
-          value: password
+          value: 1Fnqe9Tgeh 
         - name: POSTGRES_DB
           value: apollo
         - name: TEST_PG_DB
@@ -77,13 +84,13 @@ spec:
         - name: SCRATCH_PG_DB
           value: scratch
         - name: MONGO_URL
-          value: mongodb-service
+          value: mongo-mongodb-sharded.default.svc.cluster.local
         - name: MONGO_PORT
           value: "27017"
         - name: MONGO_URI
-          value: mongodb://mongodb-service:27017
+          value: mongodb://mongo-mongodb-sharded.default.svc.cluster.local:27017
         - name: REDIS_HOST
-          value: redis-service
+          value: redis-stack
         - name: REDIS_PORT
           value: "6379"
         - name: RABBIT_HOST
@@ -112,5 +119,5 @@ spec:
           value: engjat94@gmail.com
         - name: DK_PASSWORD
           value: O9W1muf@8924
-      imagePullSecrets:
-      - name: regcred
+        - name: MAX_WORKERS
+          value: "16"

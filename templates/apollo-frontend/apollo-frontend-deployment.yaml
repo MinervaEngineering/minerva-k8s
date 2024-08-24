@@ -16,8 +16,8 @@ spec:
     spec:
       containers:
       - name: apollo-frontend
-        image: 192.168.200.11:31774/apollofrontend:latest
-        imagePullPolicy: IfNotPresent
+        image: registry.minerva.lan:5000/apollo/frontend:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 80
         env:
@@ -27,5 +27,3 @@ spec:
           value: apollo-frontend
         - name: REACT_APP_ENV
           value: development
-      imagePullSecrets:
-      - name: regcred

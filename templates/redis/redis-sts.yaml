@@ -16,7 +16,7 @@ spec:
     spec:
       initContainers:
       - name: config
-        image: 192.168.200.11:31774/redis:latest
+        image: redis:latest
         command: ["sh", "-c"]
         args:
           - |
@@ -46,7 +46,7 @@ spec:
           mountPath: /tmp/redis
       containers:
       - name: redis
-        image: 192.168.200.11:31774/redis:latest
+        image: redis:latest
         command: ["redis-server"]
         args: ["/etc/redis/redis.conf"]
         ports:
@@ -57,8 +57,6 @@ spec:
           mountPath: /data
         - name: redis-config
           mountPath: /etc/redis
-      imagePullSecrets:
-      - name: regcred
       volumes:
       - name: redis-config
         emptyDir: {}
@@ -70,8 +68,8 @@ spec:
       name: data
     spec:
       accessModes: ["ReadWriteOnce"]
-      storageClassName: "redis-storage"
       resources:
         requests:
           storage: 1Gi
+      storageClassName: "redis-storage"
 

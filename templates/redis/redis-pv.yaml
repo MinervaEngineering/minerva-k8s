@@ -2,16 +2,38 @@
 kind: PersistentVolume
 apiVersion: v1
 metadata:
-  name: redis-pv
+  name: redis-pv-0
 spec:
   storageClassName: redis-storage
   capacity:
-    storage: 10Gi
+    storage: 2Gi
   accessModes:
-    - ReadWriteMany
-  mountOptions:
-    - hard
-    - nfsvers=4.1
-  nfs:
-    path: /mnt/tank/apollo/redis1
-    server: 192.168.200.10
+    - ReadWriteOnce
+  hostPath:
+    path: "/mnt/data/redis-0"
+---
+kind: PersistentVolume
+apiVersion: v1
+metadata:
+  name: redis-pv-1
+spec:
+  storageClassName: redis-storage
+  capacity:
+    storage: 2Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: "/mnt/data/redis-1"
+---
+kind: PersistentVolume
+apiVersion: v1
+metadata:
+  name: redis-pv-2
+spec:
+  storageClassName: redis-storage
+  capacity:
+    storage: 2Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: "/mnt/data/redis-2"

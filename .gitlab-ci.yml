@@ -1,0 +1,24 @@
+stages: 
+  - deploy
+
+debug:
+  stage: deploy
+  script:
+    - export KUBECONFIG=$HOME/.kube/config
+    - echo $KUBECONFIG
+    - kubectl get nodes
+
+deploy-job:      # This job runs in the deploy stage.
+  stage: deploy
+  environment: production
+  script:
+    - export KUBECONFIG=$HOME/.kube/config
+    - cd templates
+    # To-Do: Alternatively, we could try to wrap with a wait command; or...
+    - kubectl apply -f apollo-backend --validate=false
+    - kubectl apply -f apollo-backend --validate=false
+    - kubectl apply -f apollo-frontend --validate=false
+    - kubectl apply -f apollo-frontend --validate=false
+    - kubectl apply -f apollo-worker --validate=false
+    # To-Do: ... add a get service, grab IP and curl the openapi endpoint
+    - echo "Apollo successfully deployed."

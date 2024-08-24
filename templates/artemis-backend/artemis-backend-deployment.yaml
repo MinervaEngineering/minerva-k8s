@@ -17,7 +17,7 @@ spec:
       restartPolicy: Always
       containers:
       - name: artemis-backend
-        image: 192.168.200.11:31774/artemis-backend:latest
+        image: registry.minerva.lan:5000/artemis/backend:latest
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 80
@@ -63,11 +63,11 @@ spec:
         - name: SENTRY_DSN
           value: ""
         - name: POSTGRES_SERVER
-          value: postgres-service
+          value: postgres-postgresql-ha-pgpool.default.svc.cluster.local
         - name: POSTGRES_USER
           value: postgres
         - name: POSTGRES_PASSWORD
-          value: password
+          value: 1Fnqe9Tgeh
         - name: POSTGRES_DB
           value: artemis
         - name: TEST_PG_DB
@@ -94,5 +94,3 @@ spec:
           value: guest
         - name: RABBIT_PASSWORD
           value: guest
-      imagePullSecrets:
-      - name: regcred
