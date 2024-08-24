@@ -1,6 +1,12 @@
 stages: 
   - deploy
 
+debug:
+  stage: deploy
+  script:
+    - echo $KUBECONFIG
+    - kubectl get nodes
+
 deploy-job:      # This job runs in the deploy stage.
   stage: deploy
   environment: production
