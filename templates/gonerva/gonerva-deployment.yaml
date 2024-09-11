@@ -1,0 +1,33 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gonerva-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gonerva
+  template:
+    metadata:
+      labels:
+        app: gonerva
+    spec:
+      restartPolicy: Always
+      containers:
+      - name: gonerva
+        image: registry.minerva.lan:5000/gonerva:latest
+        imagePullPolicy: Always
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "1000m"
+          limits:
+            memory: "16Gi"
+            cpu: "4000m"
+        ports:
+        - containerPort: 80
+        env:
+        - name: ENV
+          value: prod
