@@ -69,11 +69,11 @@ spec:
         - name: ARES_CREATE_LIVE_LINEUPS_URL
           value: http://ares-service:8000/live/create_lineups
         - name: POSTGRES_SERVER
-          value: postgres-postgresql-ha-pgpool.default.svc.cluster.local
+          value: postgres1.minerva.lan
         - name: POSTGRES_USER
-          value: postgres
+          value: minervasu
         - name: POSTGRES_PASSWORD
-          value: 1Fnqe9Tgeh
+          value: securePassword
         - name: POSTGRES_DB
           value: apollo
         - name: TEST_PG_DB
@@ -81,11 +81,11 @@ spec:
         - name: SCRATCH_PG_DB
           value: scratch
         - name: MONGO_URL
-          value: mongo-mongodb-sharded
+          value: minerva8.minerva.lan
         - name: MONGO_PORT
           value: "27017"
         - name: MONGO_URI
-          value: mongodb://mongo-mongodb-sharded.default.svc.cluster.local:27017
+          value: mongodb://minerva8.minerva.lan:27017
         - name: REDIS_HOST
           value: redis-stack
         - name: REDIS_PORT
