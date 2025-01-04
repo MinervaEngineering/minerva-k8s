@@ -5,7 +5,7 @@ metadata:
   name: julia-worker-deployment
   namespace: default
 spec:
-  replicas: 30
+  replicas: 10
   selector:
     matchLabels:
       app: julia-worker
@@ -22,20 +22,7 @@ spec:
           limits:
             memory: "3Gi"
             cpu: "1000m"
-        env:
-        - name: DEBUG
-          value: "false"
-        - name: APOLLO_HOST
-          value: http://apollo-backend-service:80
-        - name: APOLLO_APP_NAME
-          value: apollo
-        - name: APOLLO_VERSION
-          value: v1
-        - name: APOLLO_POSTGRES
-          value: postgresdb
-        - name: RABBIT_HOST
-          value: rabbitmq-service
-        - name: RABBIT_VIRTUAL_HOST
-          value: "/"
-        #command: ["sleep", "10000"]
+        envFrom:
+          - configMapRef:
+              name: configmap
         command: ["julia", "--project=.", "scripts/start_rabbit_worker.jl"]

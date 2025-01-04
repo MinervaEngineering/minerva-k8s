@@ -1,0 +1,525 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-analyze-results-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-analyze-results-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-analyze-results-worker
+    spec:
+      containers:
+        - name: apollo-analyze-results-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: analyze_results
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-ares-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-ares-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-ares-worker
+    spec:
+      containers:
+        - name: apollo-ares-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: ares
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-backtesst-contest-list-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-backtest-contest-list-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-backtest-contest-list-worker
+    spec:
+      containers:
+        - name: apollo-backtest-contest-list-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: backtest_contest_list
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-backtest-files-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-backtest-files-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-backtest-files-worker
+    spec:
+      containers:
+        - name: apollo-backtest-files-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: backtest_files
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-backtest-logs-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-backtest-logs-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-backtest-logs-worker
+    spec:
+      containers:
+        - name: apollo-backtest-logs-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: backtest_logs
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-backtests-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-backtests-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-backtests-worker
+    spec:
+      containers: 
+        - name: apollo-backtests-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: backtests 
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-backtests-complete-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-backtests-complete-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-backtests-complete-worker
+    spec:
+      containers: 
+        - name: apollo-backtests-complete-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: backtests_complete
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-contest-data-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-contest-data-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-contest-data-worker
+    spec:
+      containers: 
+        - name: apollo-contest-data-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: contest_data
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-contests-pull-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-contests-pull-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-contests-pull-worker
+    spec:
+      containers: 
+        - name: apollo-contests-pull-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: contests_pull
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-dates-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-dates-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-dates-worker
+    spec:
+      containers: 
+        - name: apollo-dates-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: dates
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-entries-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-entries-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-entries-worker
+    spec:
+      containers: 
+        - name: apollo-entries-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: entries
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-games-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-games-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-games-worker
+    spec:
+      containers: 
+        - name: apollo-games-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: games
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-mlb-live-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-mlb-live-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-mlb-live-worker
+    spec:
+      containers: 
+        - name: apollo-mlb-live-worker
+          image: registry.minerva.lan:5000/apollo/worker-chrome:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: mlb_live
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-mongo-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-mongo-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-mongo-worker
+    spec:
+      containers: 
+        - name: apollo-mongo-worker
+          image: registry.minerva.lan:5000/apollo/worker-chrome:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: mongo
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-mongo-queries-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-mongo-queries-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-mongo-queries-worker
+    spec:
+      containers: 
+        - name: apollo-mongo-queries-worker
+          image: registry.minerva.lan:5000/apollo/worker-chrome:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: mongo_queries
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-players-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-players-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-players-worker
+    spec:
+      containers: 
+        - name: apollo-players-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: players
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-projections-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-projections-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-projections-worker
+    spec:
+      containers: 
+        - name: apollo-projections-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: projections
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-results-db-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-results-db-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-results-db-worker
+    spec:
+      containers: 
+        - name: apollo-results-db-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: results_db
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-running-profit-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-running-profit-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-running-profit-worker
+    spec:
+      containers: 
+        - name: apollo-running-profit-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: running_profit
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-slates-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-slates-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-slates-worker
+    spec:
+      containers: 
+        - name: apollo-slates-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: slates
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-teams-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apollo-teams-worker
+  template:
+    metadata:
+      labels:
+        app: apollo-teams-worker
+    spec:
+      containers: 
+        - name: apollo-teams-worker
+          image: registry.minerva.lan:5000/apollo/worker:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: configmap
+          env:
+            - name: WORKER
+              value: teams

@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: configmap
+data:
+  SERVER_NAME: minerva
+  SERVER_HOST: https://apollo-backend-service
+  DOMAIN: apollo-backend-service
+  STACK_NAME: minervaes-com
+  BACKEND_CORS_ORIGINS: '["http://minerva.com:30312", "http://apollo-backend-service:80", "http://localhost", "http://localhost:4200", "http://localhost:3000", "http://localhost:8080", "https://localhost", "https://localhost:4200", "https://localhost:3000", "https://localhost:8080", "http://dev.minervaes.com", "https://stag.minervaes.com", "https://minervaes.com", "http://local.dockertoolbox.minervaes.com", "http://localhost.minervaes.com"]'
+  PROJECT_NAME: Apollo
+  SECRET_KEY: 5a039388b357b425d15ffe932bad1a47243f25ea8c9322605f213eeaed17a56d
+  FIRST_SUPERUSER: admin@minervaes.com
+  FIRST_SUPERUSER_PASSWORD: password
+  FIRST_SUPERUSER_NAME: admin
+  SMTP_TLS: "True"
+  SMTP_PORT: "587"
+  SMTP_HOST: ""
+  SMTP_PASSWORD: ""
+  EMAILS_ENABLED: "False"
+  EMAILS_FROM_EMAIL: info@minervaes.com
+  EMAILS_FROM_NAME: admin
+  EMAIL_TEST_USER: user@e-mail.com
+  USER_OPEN_REGISTRATION: "False"
+  SENTRY_DSN: http://f9fc67b19e264d858cf9efc31cbdf2f0@sentry:9000/3
+  ARES_CREATE_LIVE_LINEUPS_URL: http://ares-service:8000/live/create_lineups
+  POSTGRES_SERVER: 192.168.202.41
+  POSTGRES_USER: minervasu
+  POSTGRES_PASSWORD: securePassword
+  POSTGRES_DB: apollo
+  TEST_PG_DB: test_apollo
+  SCRATCH_PG_DB: scratch_apollo
+  MONGO_URL: minerva8.minerva.lan
+  MONGO_PORT: "27017"
+  MONGO_URI: mongodb://minerva8.minerva.lan:27017
+  REDIS_HOST: redis-stack
+  REDIS_PORT: "6379"
+  RABBIT_HOST: rabbitmq-service
+  RABBIT_PORT: "5672"
+  RABBIT_USER: guest
+  RABBIT_PASSWORD: guest
+  RABBIT_JULIA_QUEUE: julia-queue
+  DFN_USERNAME: engjat94@gmail.com
+  DFN_PASSWORD: Paleale324
+  ROTO_USERNAME: engjat94@gmail.com
+  ROTO_PASSWORD: 1nSj0JAic4bq
+  DK_DATAPULL_USERNAME: blakeejohnson39@gmail.com
+  DK_DATAPULL_PASSWORD: A20338479bj!
+  DK_USERNAME: engjat94@gmail.com
+  DK_PASSWORD: O9W1muf@8924
+  MAX_WORKERS: "16"
+  REACT_APP_DOMAIN_DEV: apollo-backend-service
+  REACT_APP_NAME: apollo-frontend
+  REACT_APP_ENV: development
+  ENV: prod
+  DEBUG: "false"
+  APOLLO_HOST: http://apollo-backend-service:80
+  APOLLO_APP_NAME: apollo
+  APOLLO_VERSION: v1
+  APOLLO_POSTGRES: postgresdb
+  RABBIT_VIRTUAL_HOST: "/"
+  BROKER_URL: amqp://guest:guest@rabbitmq-service:5672//
+  BROKER_API: http://guest:guest@rabbitmq-service:15672/api//
