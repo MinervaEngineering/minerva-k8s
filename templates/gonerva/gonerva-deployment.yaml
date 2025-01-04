@@ -28,6 +28,9 @@ spec:
             cpu: "4000m"
         ports:
         - containerPort: 80
+        envFrom:
+          - configMapRef:
+              name: configmap
         env:
-        - name: ENV
-          value: prod
+          - name: ENV
+            value: "prod"

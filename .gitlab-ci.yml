@@ -15,10 +15,13 @@ deploy-job:      # This job runs in the deploy stage.
     - export KUBECONFIG=$HOME/.kube/config
     - cd templates
     # To-Do: Alternatively, we could try to wrap with a wait command; or...
-    - kubectl apply -f apollo-backend --validate=false
-    - kubectl apply -f apollo-backend --validate=false
-    - kubectl apply -f apollo-frontend --validate=false
-    - kubectl apply -f apollo-frontend --validate=false
-    - kubectl apply -f apollo-worker --validate=false
+    - kubectl apply -f configmaps/ --validate=false
+    - kubectl apply -f gonerva/ --validate=false
+    # - kubectl apply -f gogate/ --validate=false
+    - kubectl apply -f apollo-agents/ --validate=false
+    - kubectl apply -f julia-worker/ --validate=false
+    - kubectl apply -f pgadmin/ --validate=false
+    - kubectl apply -f rabbitmq/ --validate=false
+    # - kubectl apply -f redis-stack/ --validate=false
     # To-Do: ... add a get service, grab IP and curl the openapi endpoint
-    - echo "Apollo successfully deployed."
+    - echo "Minerva successfully deployed."
