@@ -54,8 +54,9 @@ data:
   REACT_APP_ENV: development
   ENV: prod
   DEBUG: "false"
-  APOLLO_HOST: http://apollo-backend-service:80
-  APOLLO_APP_NAME: apollo
+  APOLLO_HOST: http://gonerva-service:80
+  GONERVA_HOST: http://gonerva-service:80
+  APOLLO_APP_NAME: gonerva
   APOLLO_VERSION: v1
   APOLLO_POSTGRES: postgresdb
   RABBIT_VIRTUAL_HOST: "/"
