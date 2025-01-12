@@ -17,11 +17,16 @@ deploy-job:      # This job runs in the deploy stage.
     # To-Do: Alternatively, we could try to wrap with a wait command; or...
     - kubectl apply -f configmaps/ --validate=false
     - kubectl apply -f gonerva/ --validate=false
+    - kubectl rollout restart -f gonerva/gonerva-deployment.yaml
     # - kubectl apply -f gogate/ --validate=false
     - kubectl apply -f apollo-agents/ --validate=false
+    - kubectl rollout restart -f apollo-agents/apollo-agents-deployment.yaml
     - kubectl apply -f julia-worker/ --validate=false
+    - kubectl rollout restart -f julia-worker/julia-worker-deployment.yaml
     - kubectl apply -f pgadmin/ --validate=false
+    - kubectl rollout restart -f pgadmin/pgadmin-deployment.yaml
     - kubectl apply -f rabbitmq/ --validate=false
+    # - kubectl rollout restart -f rabbitmq/rabbitmq-deployment.yaml
     # - kubectl apply -f redis-stack/ --validate=false
     # To-Do: ... add a get service, grab IP and curl the openapi endpoint
     - echo "Minerva successfully deployed."
