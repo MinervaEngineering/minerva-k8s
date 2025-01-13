@@ -30,9 +30,9 @@ data:
   POSTGRES_DB: apollo
   TEST_PG_DB: test_apollo
   SCRATCH_PG_DB: scratch_apollo
-  MONGO_URL: minerva8.minerva.lan
+  MONGO_URL: 192.168.201.141
   MONGO_PORT: "27017"
-  MONGO_URI: mongodb://minerva8.minerva.lan:27017
+  MONGO_URI: mongodb://192.168.201.141:27017
   REDIS_HOST: redis-stack
   REDIS_PORT: "6379"
   RABBIT_HOST: rabbitmq-service
