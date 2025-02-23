@@ -102,34 +102,9 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: apollo-backtest-logs-worker
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: apollo-backtest-logs-worker
-  template:
-    metadata:
-      labels:
-        app: apollo-backtest-logs-worker
-    spec:
-      containers:
-        - name: apollo-backtest-logs-worker
-          image: registry.minerva.lan:5000/apollo/worker:latest
-          imagePullPolicy: Always
-          envFrom:
-            - configMapRef:
-                name: configmap
-          env:
-            - name: WORKER
-              value: backtest_logs
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
   name: apollo-backtests-worker
 spec:
-  replicas: 1
+  replicas: 10
   selector:
     matchLabels:
       app: apollo-backtests-worker
