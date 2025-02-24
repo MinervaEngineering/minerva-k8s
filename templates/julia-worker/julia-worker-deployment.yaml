@@ -5,7 +5,7 @@ metadata:
   name: julia-worker-deployment
   namespace: default
 spec:
-  replicas: 10
+  replicas: 2
   selector:
     matchLabels:
       app: julia-worker

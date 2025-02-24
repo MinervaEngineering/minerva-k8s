@@ -1,13 +1,13 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: apollo-backtest-agent-hpa
+  name: apollo-backtest-worker-hpa
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: apollo-backtest-agent-deployment
-  minReplicas: 5
+    name: apollo-backtests-worker
+  minReplicas: 1
   maxReplicas: 20
   metrics:
   - type: Resource
@@ -15,4 +15,4 @@ spec:
       name: cpu
       target:
         type: Utilization
-        averageUtilization: 3
+        averageUtilization: 50

@@ -104,7 +104,7 @@ kind: Deployment
 metadata:
   name: apollo-backtests-worker
 spec:
-  replicas: 10
+  replicas: 1
   selector:
     matchLabels:
       app: apollo-backtests-worker
@@ -123,6 +123,10 @@ spec:
           env:
             - name: WORKER
               value: backtests 
+          resources:
+            limits:
+              memory: "12Gi"
+              cpu: "1000m"
 ---
 apiVersion: apps/v1
 kind: Deployment
