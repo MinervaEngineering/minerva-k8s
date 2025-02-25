@@ -237,7 +237,7 @@ web:
     fsGroupChangePolicy: Always
     sysctls: []
     supplementalGroups: []
-    fsGroup: 1001
+    fsGroup: 1100
   ## Configure Container Security Context
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-container
   ## @param web.containerSecurityContext.enabled Enabled Superset webserver container' Security Context
@@ -254,8 +254,8 @@ web:
   containerSecurityContext:
     enabled: true
     seLinuxOptions: {}
-    runAsUser: 1001
-    runAsGroup: 1001
+    runAsUser: 1100
+    runAsGroup: 1100
     runAsNonRoot: true
     readOnlyRootFilesystem: false
     privileged: false
@@ -604,8 +604,8 @@ web:
     containerSecurityContext:
       enabled: true
       seLinuxOptions: {}
-      runAsUser: 1001
-      runAsGroup: 1001
+      runAsUser: 1100
+      runAsGroup: 1100
       runAsNonRoot: true
       readOnlyRootFilesystem: false
       privileged: false
@@ -679,18 +679,18 @@ worker:
   ## @param worker.resourcesPreset Set Superset Celery worker container resources according to one common preset (allowed values: none, nano, small, medium, large, xlarge, 2xlarge). This is ignored if worker.resources is set (worker.resources is recommended for production).
   ## More information: https://github.com/bitnami/charts/blob/main/bitnami/common/templates/_resources.tpl#L15
   ##
-  resourcesPreset: "large"
+  # resourcesPreset: "large"
   ## @param worker.resources Set Superset Celery worker container requests and limits for different resources like CPU or memory (essential for production workloads)
   ## Example:
-  ## resources:
-  ##   requests:
-  ##     cpu: 2
-  ##     memory: 512Mi
-  ##   limits:
-  ##     cpu: 3
-  ##     memory: 1024Mi
+  resources:
+    requests:
+      cpu: 2
+      memory: 2048Mi
+    limits:
+      cpu: 3
+      memory: 4096Mi
   ##
-  resources: {}
+  # resources: {}
   ## Configure Pods Security Context
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-pod
   ## @param worker.podSecurityContext.enabled Enable Superset Celery worker pods' Security Context
@@ -704,7 +704,7 @@ worker:
     fsGroupChangePolicy: Always
     sysctls: []
     supplementalGroups: []
-    fsGroup: 1001
+    fsGroup: 1100
   ## Configure Container Security Context
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-container
   ## @param worker.containerSecurityContext.enabled Enabled Superset Celery worker container' Security Context
@@ -721,12 +721,12 @@ worker:
   containerSecurityContext:
     enabled: true
     seLinuxOptions: {}
-    runAsUser: 1001
-    runAsGroup: 1001
+    runAsUser: 1100
+    runAsGroup: 1100
     runAsNonRoot: true
-    readOnlyRootFilesystem: false
-    privileged: false
-    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    privileged: true
+    allowPrivilegeEscalation: true
     capabilities:
       drop: ["ALL"]
     seccompProfile:
@@ -1048,7 +1048,7 @@ init:
     fsGroupChangePolicy: Always
     sysctls: []
     supplementalGroups: []
-    fsGroup: 1001
+    fsGroup: 1100
   ## Configure Container Security Context
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-container
   ## @param init.containerSecurityContext.enabled Enabled Superset init-job container' Security Context
@@ -1065,8 +1065,8 @@ init:
   containerSecurityContext:
     enabled: true
     seLinuxOptions: {}
-    runAsUser: 1001
-    runAsGroup: 1001
+    runAsUser: 1100
+    runAsGroup: 1100
     runAsNonRoot: true
     readOnlyRootFilesystem: false
     privileged: false
@@ -1236,7 +1236,7 @@ beat:
     fsGroupChangePolicy: Always
     sysctls: []
     supplementalGroups: []
-    fsGroup: 1001
+    fsGroup: 1100
   ## Configure Container Security Context
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-container
   ## @param beat.containerSecurityContext.enabled Enabled Superset celery beat container' Security Context
@@ -1253,8 +1253,8 @@ beat:
   containerSecurityContext:
     enabled: true
     seLinuxOptions: {}
-    runAsUser: 1001
-    runAsGroup: 1001
+    runAsUser: 1100
+    runAsGroup: 1100
     runAsNonRoot: true
     readOnlyRootFilesystem: false
     privileged: false
@@ -1578,7 +1578,7 @@ flower:
     fsGroupChangePolicy: Always
     sysctls: []
     supplementalGroups: []
-    fsGroup: 1001
+    fsGroup: 1100
   ## Configure Container Security Context
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-container
   ## @param flower.containerSecurityContext.enabled Enabled Superset celery flower container' Security Context
@@ -1595,8 +1595,8 @@ flower:
   containerSecurityContext:
     enabled: true
     seLinuxOptions: {}
-    runAsUser: 1001
-    runAsGroup: 1001
+    runAsUser: 1100
+    runAsGroup: 1100
     runAsNonRoot: true
     readOnlyRootFilesystem: false
     privileged: false
@@ -2054,8 +2054,8 @@ defaultInitContainers:
     containerSecurityContext:
       enabled: true
       seLinuxOptions: {}
-      runAsUser: 1001
-      runAsGroup: 1001
+      runAsUser: 1100
+      runAsGroup: 1100
       runAsNonRoot: true
       readOnlyRootFilesystem: false
       privileged: false
@@ -2104,8 +2104,8 @@ defaultInitContainers:
     containerSecurityContext:
       enabled: true
       seLinuxOptions: {}
-      runAsUser: 1001
-      runAsGroup: 1001
+      runAsUser: 1100
+      runAsGroup: 1100
       runAsNonRoot: true
       readOnlyRootFilesystem: false
       privileged: false

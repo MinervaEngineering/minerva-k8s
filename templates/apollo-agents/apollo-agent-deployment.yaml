@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   name: apollo-analyze-results-worker
 spec:
-  replicas: 1
+  replicas: 10
   selector:
     matchLabels:
       app: apollo-analyze-results-worker
@@ -23,6 +23,10 @@ spec:
           env:
             - name: WORKER
               value: analyze_results
+          resources:
+            limits:
+              memory: "4Gi"
+              cpu: "1000m"
 ---
 apiVersion: apps/v1
 kind: Deployment
