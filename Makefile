@@ -38,6 +38,11 @@ spark-values: ## Get the values for the Helm chart
 upgrade-spark:
 	helm upgrade spark bitnami/spark --namespace spark -f spark-values.yaml
 
+.PHONY: uninstall-spark
+uninstall-spark:
+	helm uninstall spark -n spark
+	kubectl delete namespace spark
+
 .PHONY: pull-jupyter
 pull-jupyter:
 	helm repo add jupyterhub https://jupyterhub.github.io/helm-chart/
@@ -54,3 +59,8 @@ install-jupyter:
 .PHONY: upgrade-jupyter
 upgrade-jupyter:
 	helm upgrade jupyter jupyterhub/jupyterhub --namespace jupyter -f jupyter-values.yaml
+
+.PHONY: uninstall-jupyter
+uninstall-jupyter:
+	helm uninstall jupyter -n jupyter
+	kubectl delete namespace jupyter

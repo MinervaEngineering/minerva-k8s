@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   name: apollo-analyze-results-worker
 spec:
-  replicas: 10
+  replicas: 1
   selector:
     matchLabels:
       app: apollo-analyze-results-worker

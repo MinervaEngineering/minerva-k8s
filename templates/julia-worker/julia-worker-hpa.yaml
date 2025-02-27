@@ -8,7 +8,7 @@ spec:
     kind: Deployment
     name: julia-worker-deployment
   minReplicas: 2
-  maxReplicas: 150
+  maxReplicas: 190
   metrics:
   - type: Resource
     resource:

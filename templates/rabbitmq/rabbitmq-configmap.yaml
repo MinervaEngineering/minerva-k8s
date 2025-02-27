@@ -5,4 +5,4 @@ metadata:
 data:
   rabbitmq.conf: |
     # Default heartbeat interval (in seconds)
-    heartbeat = 1200
+    heartbeat = 3600
