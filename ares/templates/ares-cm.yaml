@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ares-configmap
+data:
+  GONERVA_HOST: {{ .Values.gonerva_host | quote }}
+  RABBIT_HOST: {{ .Values.rabbit_host | quote }}
+  RABBIT_PORT: {{ .Values.rabbit_port | quote }}
+  RABBIT_VIRTUAL_HOST: {{ .Values.rabbit_virtual_host | quote }}

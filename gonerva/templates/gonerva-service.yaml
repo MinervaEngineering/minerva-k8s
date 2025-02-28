@@ -1,13 +1,12 @@
----
 apiVersion: v1
 kind: Service
 metadata:
-  name: apollo-frontend-service
+  name: gonerva-service
 spec:
   selector:
-    app: apollo-frontend
+    app: gonerva
   ports:
-    - name: apollo-frontend
+    - name: gonerva
       protocol: TCP
       port: 80
       targetPort: 80

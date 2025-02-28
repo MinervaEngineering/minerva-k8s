@@ -1,25 +1,24 @@
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: apollo-frontend-deployment
+  name: gogate-deployment
   namespace: default
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: apollo-frontend
+      app: gogate-frontend
   template:
     metadata:
       labels:
-        app: apollo-frontend
+        app: gogate-frontend
     spec:
       containers:
-      - name: apollo-frontend
-        image: registry.minerva.lan:5000/apollo/frontend:latest
+      - name: gogate-frontend
+        image: {{ .Values.config.image }}
         imagePullPolicy: Always
         ports:
         - containerPort: 80
         envFrom:
           - configMapRef:
-              name: configmap
+              name: gogate-configmap

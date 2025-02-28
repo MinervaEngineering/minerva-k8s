@@ -1,0 +1,7 @@
+ares_worker_min_replicas: 48
+ares_worker_max_replicas: 50
+gonerva_host: "http://192.168.201.160:30992"
+rabbit_host: "192.168.201.160"
+rabbit_port: 32307
+rabbit_virtual_host: "/"
+ares_worker_image: registry.minerva.lan:5000/ares.jl/juliaworker:latest

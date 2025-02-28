@@ -1,0 +1,5 @@
+apiVersion: v2
+name: ares
+description: Ares Helm Chart
+version: 0.1.0
+appVersion: "0.1.0"

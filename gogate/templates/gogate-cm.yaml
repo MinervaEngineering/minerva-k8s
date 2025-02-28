@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gogate-configmap
+data:
+  REACT_APP_DOMAIN: {{ .Values.config.react_app_domain }}
+  REACT_APP_GONERVA_URL: {{ .Values.config.react_app_gonerva_url }}
+  NODE_ENV: {{ .Values.config.node_env }}

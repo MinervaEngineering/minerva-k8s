@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ares-deployment
+  namespace: default
+spec:
+  replicas: {{ .Values.ares_worker_min_replicas }}
+  selector:
+    matchLabels:
+      app: ares-worker
+  template:
+    metadata:
+      labels:
+        app: ares-worker
+    spec:
+      containers:
+      - name: ares-worker
+        image: {{ .Values.ares_worker_image }}
+        imagePullPolicy: Always
+        resources:
+          limits:
+            memory: "1000Mi"
+            cpu: "500m"
+        envFrom:
+          - configMapRef:
+              name: ares-configmap
+        command: ["julia", "--project=.", "scripts/start_rabbit_worker.jl"]
