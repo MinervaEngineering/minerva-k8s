@@ -1,0 +1,8 @@
+ares_worker_min_replicas: 2
+ares_worker_max_replicas: 180
+gonerva_host: http://gonerva-service:80
+rabbit_host: rabbitmq-service
+rabbit_port: 5672
+rabbit_virtual_host: "/"
+ares_worker_image: registry.minerva.lan:5000/ares.jl/juliaworker:latest
+

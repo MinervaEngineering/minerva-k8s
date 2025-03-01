@@ -64,3 +64,7 @@ upgrade-jupyter:
 uninstall-jupyter:
 	helm uninstall jupyter -n jupyter
 	kubectl delete namespace jupyter
+
+.PHONY: restart-julia-workers
+restart-julia-workers:
+	kubectl top pods -l app=ares-worker --no-headers | awk '$2=="1m" {print $1}' | xargs -r -n 1 kubectl delete pod

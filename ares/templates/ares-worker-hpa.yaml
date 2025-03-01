@@ -6,7 +6,7 @@ spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: ares-worker-deployment
+    name: ares-deployment
   minReplicas: {{ .Values.ares_worker_min_replicas }}
   maxReplicas: {{ .Values.ares_worker_max_replicas }}
   metrics:
