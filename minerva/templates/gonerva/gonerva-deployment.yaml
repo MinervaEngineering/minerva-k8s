@@ -1,3 +1,4 @@
+{{ if .Values.gonerva.enabled }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -16,26 +17,26 @@ spec:
       restartPolicy: Always
       initContainers:
       - name: goose
-        image: {{ .Values.goose.image }}
+        image: {{ .Values.gonerva.goose.image }}
         command: ["/app/goose", "up"]
         env:
           - name: GOOSE_DRIVER
-            value: {{ .Values.goose.driver }}
+            value: {{ .Values.gonerva.goose.driver }}
           - name: GOOSE_DBSTRING
-            value: {{ .Values.goose.dbstring }}
+            value: {{ .Values.gonerva.goose.dbstring }}
           - name: "GOOSE_MIGRATION_DIR"
-            value: {{ .Values.goose.migration_dir }}
+            value: {{ .Values.gonerva.goose.migration_dir }}
       containers:
       - name: gonerva
-        image: {{ .Values.gonerva.image }}
+        image: {{ .Values.gonerva.config.image }}
         imagePullPolicy: Always
         resources:
           requests:
-            memory: {{ .Values.gonerva.resources.requests.memory }}
-            cpu: {{ .Values.gonerva.resources.requests.cpu }}
+            memory: {{ .Values.gonerva.config.resources.requests.memory }}
+            cpu: {{ .Values.gonerva.config.resources.requests.cpu }}
           limits:
-            memory: {{ .Values.gonerva.resources.limits.memory }}
-            cpu: {{ .Values.gonerva.resources.limits.cpu }}
+            memory: {{ .Values.gonerva.config.resources.limits.memory }}
+            cpu: {{ .Values.gonerva.config.resources.limits.cpu }}
         ports:
         - containerPort: 80
         envFrom:
@@ -43,4 +44,5 @@ spec:
               name: gonerva-configmap
         env:
           - name: ENV
-            value: {{ .Values.gonerva.environment }}
+            value: {{ .Values.gonerva.config.environment }}
+{{ end }}

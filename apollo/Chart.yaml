@@ -1,5 +1,0 @@
-apiVersion: v2
-name: apollo
-description: Apollo Helm Chart
-version: 0.1.0
-appVersion: "0.1.0"

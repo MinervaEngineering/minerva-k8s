@@ -1,5 +1,0 @@
-apiVersion: v2
-name: gonerva
-description: Gonerva Helm Chart
-version: 0.1.0
-appVersion: "0.1.0"

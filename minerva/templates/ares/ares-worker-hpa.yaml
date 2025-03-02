@@ -1,3 +1,4 @@
+{{ if .Values.ares.enabled }}
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
@@ -7,8 +8,8 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: ares-deployment
-  minReplicas: {{ .Values.ares_worker_min_replicas }}
-  maxReplicas: {{ .Values.ares_worker_max_replicas }}
+  minReplicas: {{ .Values.ares.config.min_replicas }}
+  maxReplicas: {{ .Values.ares.config.max_replicas }}
   metrics:
   - type: Resource
     resource:
@@ -16,3 +17,4 @@ spec:
       target:
         type: Utilization
         averageUtilization: 20
+{{ end }}

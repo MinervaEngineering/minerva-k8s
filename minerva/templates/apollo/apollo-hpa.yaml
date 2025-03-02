@@ -1,4 +1,5 @@
-{{- range $worker := .Values.workers }}
+{{ if .Values.apollo.enabled }}
+{{- range $worker := .Values.apollo.workers }}
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
@@ -16,3 +17,4 @@ spec:
         name: cpu
         targetAverageUtilization: 50
 {{- end }}
+{{ end }}
