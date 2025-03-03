@@ -2,14 +2,14 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: apollo-frontend-service
+  name: gogate-service
 spec:
   selector:
-    app: apollo-frontend
+    app: gogate-frontend
   ports:
     - name: apollo-frontend
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 3000
+      targetPort: 3000
   type: LoadBalancer
 {{ end }}
