@@ -39,9 +39,6 @@ spec:
             cpu: {{ .Values.gonerva.config.resources.limits.cpu }}
         ports:
         - containerPort: 80
-        envFrom:
-          - configMapRef:
-              name: gonerva-configmap
         env:
           - name: ENV
             value: {{ .Values.gonerva.config.environment }}

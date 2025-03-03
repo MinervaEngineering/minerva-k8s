@@ -1,5 +1,6 @@
 {{ if .Values.apollo.enabled }}
 {{- range $worker := .Values.apollo.workers }}
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -16,14 +17,14 @@ spec:
     spec:
       containers:
         - name: {{ $worker.name }}-worker
-          image: {{ .Values.apollo.image }}
+          image: {{ $.Values.apollo.image }}
           imagePullPolicy: Always
           envFrom:
             - configMapRef:
                 name: apollo-configmap
           env:
             - name: WORKER
-              value: {{ $worker.worker }}-worker
+              value: {{ $worker.worker }}
           resources:
             limits:
               memory: {{ $worker.memory }}

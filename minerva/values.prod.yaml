@@ -87,29 +87,29 @@ apollo:
     domain: apollo-backend-service
     stack_name: minervaes-com
     ares_create_live_lineups_url: http://ares-service:8000/live/create_lineups
-    postgres_server: postgres
-    postgres_user: postgres
-    postgres_password: password
+    postgres_server: 192.168.202.41
+    postgres_user: minervasu
+    postgres_password: securePassword
     postgres_db: apollo
-    mongo_url: mongo
+    mongo_url: 192.168.202.141
     mongo_port: "27017"
-    mongo_uri: mongodb://mongo:27017
-    redis_host: redis
+    mongo_uri: mongodb://192.168.202.141:27017
+    redis_host: redis-stack
     redis_port: "6379"
-    rabbit_host: rabbitmq
+    rabbit_host: rabbitmq-service
     rabbit_port: "5672"
     rabbit_user: guest
     rabbit_password: guest
     rabbit_julia_queue: julia-queue
-    dfn_username: ""
-    dfn_password: ""
-    roto_username: ""
-    roto_password: ""
-    dk_datapull_username: ""
-    dk_datapull_password: ""
-    dk_username: ""
-    dk_password: ""
-    gonerva_host: gonerva
+    dfn_username: engjat94@gmail.com
+    dfn_password: Paleale324
+    roto_username: engjat94@gmail.com
+    roto_password: 1nSj0JAic4bq
+    dk_datapull_username: blakeejohnson39@gmail.com
+    dk_datapull_password: A20338479bj!
+    dk_username: engjat94@gmail.com
+    dk_password: O9W1muf@8924
+    gonerva_host: http://gonerva-service:80
 
 gogate:
   enabled: true
@@ -124,7 +124,7 @@ gonerva:
   goose:
     image: registry.minerva.lan:5000/goose:latest
     driver: postgres
-    dbstring: postgres://postgres:password@localhost:5432/apollo?sslmode=disable
+    dbstring: postgres://minervasu:securePassword@192.168.202.41:5432/apollo?sslmode=disable
     migration_dir: /app/db/migrations
   config:
     image: registry.minerva.lan:5000/gonerva:latest
@@ -140,7 +140,7 @@ gonerva:
 ares:
   enabled: true
   image: registry.minerva.lan:5000/ares.jl/juliaworker:latest
-  config-map:
+  configmap:
     gonerva_host: http://gonerva-service:80
     rabbit_host: rabbitmq-service
     rabbit_port: 5672
