@@ -116,7 +116,7 @@ gogate:
   config:
     image: registry.minerva.lan:5000/gogate:latest
     react_app_domain: "gonerva.localhost.me"
-    react_app_gonerva_url: "gonerva.svc.cluster.local"
+    react_app_gonerva_url: http://gonerva-service:80
     node_env: "production"
 
 gonerva:
