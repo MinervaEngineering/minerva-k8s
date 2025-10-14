@@ -1,0 +1,157 @@
+apollo:
+  enabled: true
+  image: registry.minerva.lan:5000/apollo/worker:latest
+  workers:
+  - name: apollo-analyze-results
+    worker: analyze_results
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-ares
+    worker: ares
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-backtest-contest-list
+    worker: backtest_contest_list
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-backtest-files
+    worker: backtest_files
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-backtests
+    worker: backtests
+    cpu: 1000m
+    memory: 4Gi
+  - name: apollo-backtests-complete
+    worker: backtests_complete
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-contest-data
+    worker: contest_data
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-contests-pull
+    worker: contests_pull
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-dates
+    worker: dates
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-entries
+    worker: entries
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-games
+    worker: games
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-mlb-live
+    worker: mlb_live
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-mongo
+    worker: mongo
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-mongo-queries
+    worker: mongo_queries
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-players-worker
+    worker: players
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-projections
+    worker: projections
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-results-db
+    worker: results_db
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-running-profit
+    worker: running_profit
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-slates
+    worker: slates
+    cpu: 1000m
+    memory: 2Gi
+  - name: apollo-teams
+    worker: teams
+    cpu: 1000m
+    memory: 2Gi
+
+  config:
+    domain: apollo-backend-service
+    stack_name: minervaes-com
+    ares_create_live_lineups_url: http://ares-service:8000/live/create_lineups
+    postgres_server: 192.168.202.41
+    postgres_user: minervasu
+    postgres_password: securePassword
+    postgres_db: apollo
+    mongo_url: 192.168.202.141
+    mongo_port: "27017"
+    mongo_uri: mongodb://192.168.202.141:27017
+    redis_host: redis-stack
+    redis_port: "6379"
+    rabbit_host: rabbitmq-service
+    rabbit_port: "5672"
+    rabbit_user: guest
+    rabbit_password: guest
+    rabbit_julia_queue: julia-queue
+    dfn_username: engjat94@gmail.com
+    dfn_password: Paleale324
+    roto_username: engjat94@gmail.com
+    roto_password: 1nSj0JAic4bq
+    dk_datapull_username: blakeejohnson39@gmail.com
+    dk_datapull_password: A20338479bj!
+    dk_username: engjat94@gmail.com
+    dk_password: O9W1muf@8924
+    gonerva_host: http://gonerva-service:80
+
+gogate:
+  enabled: true
+  config:
+    image: registry.minerva.lan:5000/gogate:latest
+    react_app_domain: "gonerva.localhost.me"
+    react_app_gonerva_url: http://gonerva-service:80
+    node_env: "production"
+
+gonerva:
+  enabled: true
+  goose:
+    image: registry.minerva.lan:5000/goose:latest
+    driver: postgres
+    dbstring: postgres://minervasu:securePassword@192.168.202.41:5432/apollo?sslmode=disable
+    migration_dir: /app/db/migrations
+  config:
+    image: registry.minerva.lan:5000/gonerva:latest
+    resources:
+      requests:
+        memory: "1Gi"
+        cpu: "1000m"
+      limits:
+        memory: "1Gi"
+        cpu: "1000m"
+    environment: "prod"
+
+ares:
+  enabled: true
+  image: registry.minerva.lan:5000/ares.jl/juliaworker:latest
+  configmap:
+    gonerva_host: http://gonerva-service:80
+    rabbit_host: rabbitmq-service
+    rabbit_port: 5672
+    rabbit_virtual_host: "/"
+  config:
+    min_replicas: 2
+    max_replicas: 180
+    resources:
+      requests:
+        memory: "1Gi"
+        cpu: "1000m"
+      limits:
+        memory: "1Gi"
+        cpu: "1000m"

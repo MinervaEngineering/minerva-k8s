@@ -1,0 +1,45 @@
+{{ if .Values.gonerva.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gonerva-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gonerva
+  template:
+    metadata:
+      labels:
+        app: gonerva
+    spec:
+      restartPolicy: Always
+      initContainers:
+      - name: goose
+        image: {{ .Values.gonerva.goose.image }}
+        command: ["/app/goose", "up"]
+        env:
+          - name: GOOSE_DRIVER
+            value: {{ .Values.gonerva.goose.driver }}
+          - name: GOOSE_DBSTRING
+            value: {{ .Values.gonerva.goose.dbstring }}
+          - name: "GOOSE_MIGRATION_DIR"
+            value: {{ .Values.gonerva.goose.migration_dir }}
+      containers:
+      - name: gonerva
+        image: {{ .Values.gonerva.config.image }}
+        imagePullPolicy: Always
+        resources:
+          requests:
+            memory: {{ .Values.gonerva.config.resources.requests.memory }}
+            cpu: {{ .Values.gonerva.config.resources.requests.cpu }}
+          limits:
+            memory: {{ .Values.gonerva.config.resources.limits.memory }}
+            cpu: {{ .Values.gonerva.config.resources.limits.cpu }}
+        ports:
+        - containerPort: 80
+        env:
+          - name: ENV
+            value: {{ .Values.gonerva.config.environment }}
+{{ end }}

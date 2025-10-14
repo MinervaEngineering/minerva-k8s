@@ -1,0 +1,33 @@
+{{ if .Values.apollo.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: apollo-configmap
+data:
+  DOMAIN: {{ .Values.apollo.config.domain | quote }}
+  STACK_NAME: {{ .Values.apollo.config.stack_name | quote }}
+  ARES_CREATE_LIVE_LINEUPS_URL: {{ .Values.apollo.config.ares_create_live_lineups_url | quote }}
+  POSTGRES_SERVER: {{ .Values.apollo.config.postgres_server | quote }}
+  POSTGRES_USER: {{ .Values.apollo.config.postgres_user | quote }}
+  POSTGRES_PASSWORD: {{ .Values.apollo.config.postgres_password | quote }}
+  POSTGRES_DB: {{ .Values.apollo.config.postgres_db | quote }}
+  MONGO_URL: {{ .Values.apollo.config.mongo_url | quote }}
+  MONGO_PORT: {{ .Values.apollo.config.mongo_port | quote }}
+  MONGO_URI: {{ .Values.apollo.config.mongo_uri | quote }}
+  REDIS_HOST: {{ .Values.apollo.config.redis_host | quote }}
+  REDIS_PORT: {{ .Values.apollo.config.redis_port | quote }}
+  RABBIT_HOST: {{ .Values.apollo.config.rabbit_host | quote }}
+  RABBIT_PORT: {{ .Values.apollo.config.rabbit_port | quote }}
+  RABBIT_USER: {{ .Values.apollo.config.rabbit_user | quote }}
+  RABBIT_PASSWORD: {{ .Values.apollo.config.rabbit_password | quote }}
+  RABBIT_JULIA_QUEUE: {{ .Values.apollo.config.rabbit_julia_queue | quote }}
+  DFN_USERNAME: {{ .Values.apollo.config.dfn_username | quote }}
+  DFN_PASSWORD: {{ .Values.apollo.config.dfn_password | quote }}
+  ROTO_USERNAME: {{ .Values.apollo.config.roto_username | quote }}
+  ROTO_PASSWORD: {{ .Values.apollo.config.roto_password | quote }}
+  DK_DATAPULL_USERNAME: {{ .Values.apollo.config.dk_datapull_username | quote }}
+  DK_DATAPULL_PASSWORD: {{ .Values.apollo.config.dk_datapull_password | quote }}
+  DK_USERNAME: {{ .Values.apollo.config.dk_username | quote }}
+  DK_PASSWORD: {{ .Values.apollo.config.dk_password | quote }}
+  GONERVA_HOST: {{ .Values.apollo.config.gonerva_host | quote }}
+{{ end }}

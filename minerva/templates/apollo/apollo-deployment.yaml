@@ -1,0 +1,33 @@
+{{ if .Values.apollo.enabled }}
+{{- range $worker := .Values.apollo.workers }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $worker.name }}-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ $worker.name }}-worker
+  template:
+    metadata:
+      labels:
+        app: {{ $worker.name }}-worker
+    spec:
+      containers:
+        - name: {{ $worker.name }}-worker
+          image: {{ $.Values.apollo.image }}
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: apollo-configmap
+          env:
+            - name: WORKER
+              value: {{ $worker.worker }}
+          resources:
+            limits:
+              memory: {{ $worker.memory }}
+              cpu: {{ $worker.cpu }}
+{{- end }}
+{{ end }}

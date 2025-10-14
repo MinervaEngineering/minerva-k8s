@@ -1,0 +1,15 @@
+{{ if .Values.gogate.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: gogate-service
+spec:
+  selector:
+    app: gogate-frontend
+  ports:
+    - name: apollo-frontend
+      protocol: TCP
+      port: 3000
+      targetPort: 3000
+  type: LoadBalancer
+{{ end }}
